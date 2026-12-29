@@ -51,6 +51,7 @@
               <local:PageStage Grid.Row="1" x:Name="PageHost">
                 <Grid x:Name="UsageContent" Margin="6,0,6,10"/>
                 <Grid x:Name="MonitorContent" Visibility="Collapsed"/>
+                <Grid x:Name="BoostContent" Visibility="Collapsed"/>
                 <Grid x:Name="MusicContent" Visibility="Collapsed"/>
                 <Grid x:Name="NoticesContent" Visibility="Collapsed"/>
                 <!-- The clipboard and file transfer page (MainWindow.Shelf.cs); its full-content view spans the header row too. -->
@@ -59,7 +60,7 @@
                 <Grid x:Name="DevicesContent" Visibility="Collapsed"/>
                 <!-- The planner: a month and the chosen day's events, to-dos or note (MainWindow.Agenda.cs). -->
                 <Grid x:Name="AgendaContent" Visibility="Collapsed"/>
-                <!-- Native iPhone-style Control Center / Pilune quick actions (MainWindow.ControlCenter.cs). -->
+                <!-- Native iPhone-style Control Center (MainWindow.ControlCenter.cs). -->
                 <Grid x:Name="ControlCenterContent" Visibility="Collapsed"/>
               </local:PageStage>
               <!-- What a rebuilt usage or media page replaced, while it leaves (PageHandover). It spans the header row too and is
@@ -98,6 +99,9 @@
                 <Button x:Name="MonitorPageButton" Style="{StaticResource PageIconOnly}" Width="28" Height="24" Margin="1,0,0,0" Click="MonitorPage_Click">
                   <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Data="M 2,12.5 H 6.5 L 9.5,5 L 14.5,19 L 17.5,12.5 H 22" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox>
                 </Button>
+                <Button x:Name="BoostPageButton" Style="{StaticResource PageIconOnly}" Width="28" Height="24" Margin="1,0,0,0" Click="BoostPage_Click">
+                  <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Data="M 4.5,16.5 C 3,17.76 2.5,21.5 2.5,21.5 C 2.5,21.5 6.24,21 7.5,19.5 C 8.21,18.66 8.2,17.37 7.41,16.59 C 6.63,15.8 5.34,15.79 4.5,16.5 Z M 12,15 L 9,12 C 9.53,10.6 10.2,9.27 11,8 C 13.19,4.55 16.5,2.5 21.5,2.5 C 21.5,7.5 19.45,10.81 16,13 C 14.73,13.8 13.4,14.47 12,15 Z M 9,12 H 4 L 6,9 L 9,8 M 12,15 V 20 L 15,18 L 16,15" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox>
+                </Button>
                 <Button x:Name="ShelfPageButton" Style="{StaticResource PageIconOnly}" Width="28" Height="24" Margin="1,0,0,0" Click="ShelfPage_Click">
                   <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path x:Name="ShelfPageIcon" Data="M10 6H14C16 6 16 5 16 4C16 2 15 2 14 2H10C9 2 8 2 8 4C8 6 9 6 10 6Z M14 22H9C4 22 3 20 3 16V10C3 5.44 4.67 4.2 8 4.02 M16 4.02C19.33 4.2 21 5.43 21 10V15 M21 19V22H18 M15 16L20.96 21.96" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox>
                 </Button>
@@ -125,13 +129,6 @@
                 <!-- The planner (MainWindow.Agenda.cs): a calendar page with a tick. -->
                 <Button x:Name="AgendaPageButton" Style="{StaticResource PageIconOnly}" Width="28" Height="24" Margin="1,0,0,0" Click="AgendaPage_Click">
                   <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Data="M8 2.5V6M16 2.5V6M5 4.5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM3 10h18M9 15.5l2 2 4-4" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox>
-                </Button>
-                <!-- Native iPhone-style Control Center (fills slot 8 right next to Weather). -->
-                <Button x:Name="ControlCenterButton" Style="{StaticResource PageIconOnly}" Width="28" Height="24" Margin="1,0,0,0" ToolTip="Control Center" Click="ControlCenter_Click">
-                  <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24">
-                    <Path Data="M 4,6.5 A 2.5,2.5 0 0 1 6.5,4 H 8.5 A 2.5,2.5 0 0 1 11,6.5 V 8.5 A 2.5,2.5 0 0 1 8.5,11 H 6.5 A 2.5,2.5 0 0 1 4,8.5 Z M 13,6.5 A 2.5,2.5 0 0 1 15.5,4 H 17.5 A 2.5,2.5 0 0 1 20,6.5 V 8.5 A 2.5,2.5 0 0 1 17.5,11 H 15.5 A 2.5,2.5 0 0 1 13,8.5 Z M 4,15.5 A 2.5,2.5 0 0 1 6.5,13 H 8.5 A 2.5,2.5 0 0 1 11,15.5 V 17.5 A 2.5,2.5 0 0 1 8.5,20 H 6.5 A 2.5,2.5 0 0 1 4,17.5 Z M 13,15.5 A 2.5,2.5 0 0 1 15.5,13 H 17.5 A 2.5,2.5 0 0 1 20,15.5 V 17.5 A 2.5,2.5 0 0 1 17.5,20 H 15.5 A 2.5,2.5 0 0 1 13,17.5 Z"
-                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.65" StrokeLineJoin="Round"/>
-                  </Canvas></Viewbox>
                 </Button>
                  </StackPanel>
                  </Grid>
@@ -211,6 +208,12 @@
                     </Button>
                     <!-- The notices page's search, drawn as the clipboard page's; 28 wide as the gear, so that the source filter keeps room
                          beside the clock at the narrowest panel (NoticeToolbarFit). -->
+                    <Button x:Name="ControlCenterButton" Style="{StaticResource PanelGlyphButton}" Width="28" Height="24" Margin="0,0,4,0" VerticalAlignment="Center" ToolTip="Control Center" Click="ControlCenter_Click">
+                      <Viewbox Width="15" Height="15"><Canvas Width="24" Height="24">
+                        <Path Data="M 4,6.5 A 2.5,2.5 0 0 1 6.5,4 H 8.5 A 2.5,2.5 0 0 1 11,6.5 V 8.5 A 2.5,2.5 0 0 1 8.5,11 H 6.5 A 2.5,2.5 0 0 1 4,8.5 Z M 13,6.5 A 2.5,2.5 0 0 1 15.5,4 H 17.5 A 2.5,2.5 0 0 1 20,6.5 V 8.5 A 2.5,2.5 0 0 1 17.5,11 H 15.5 A 2.5,2.5 0 0 1 13,8.5 Z M 4,15.5 A 2.5,2.5 0 0 1 6.5,13 H 8.5 A 2.5,2.5 0 0 1 11,15.5 V 17.5 A 2.5,2.5 0 0 1 8.5,20 H 6.5 A 2.5,2.5 0 0 1 4,17.5 Z M 13,15.5 A 2.5,2.5 0 0 1 15.5,13 H 17.5 A 2.5,2.5 0 0 1 20,15.5 V 17.5 A 2.5,2.5 0 0 1 17.5,20 H 15.5 A 2.5,2.5 0 0 1 13,17.5 Z"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.65" StrokeLineJoin="Round"/>
+                      </Canvas></Viewbox>
+                    </Button>
                     <Button x:Name="NoticeSearchButton" Style="{StaticResource PanelGlyphButton}" Width="28" Margin="0,0,4,0" VerticalAlignment="Center" Click="NoticeSearch_Click" Visibility="Collapsed">
                       <Viewbox Width="15" Height="15"><Canvas Width="24" Height="24"><Path Data="M 10.5,3.5 A 7,7 0 1 1 10.5,17.5 A 7,7 0 1 1 10.5,3.5 Z M 15.6,15.6 L 21,21" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox>
                     </Button>

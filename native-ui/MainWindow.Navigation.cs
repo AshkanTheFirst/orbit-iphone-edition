@@ -121,6 +121,7 @@ public partial class MainWindow
         else if (IsMonitorPage && (_monitorStale || !Settings.ExpandedCustomCards && _monitorView is null || Settings.ExpandedCustomCards && MonitorContent.Children.Count == 0)) RenderMonitor();
         else if (CurrentPage == DeckPage.Devices && (_devicesStale || _devicesView is null)) RenderDevices();
         else if (CurrentPage == DeckPage.Agenda && (_agendaStale || _agenda is null)) RenderAgendaPage();
+        else if (CurrentPage == DeckPage.Boost && (_boostStale || _boostView is null)) RenderBoostPage();
     }
     private void ShowPageContent(DeckPage selected)
     {
@@ -138,7 +139,7 @@ public partial class MainWindow
         RefreshIslandClip();
     }
 
-    private FrameworkElement PageContent(DeckPage page) => page switch { DeckPage.Music => MusicContent, DeckPage.Monitor => MonitorContent, DeckPage.Clipboard => ShelfContent, DeckPage.Weather => WeatherContent, DeckPage.Devices => DevicesContent, DeckPage.Notices => NoticesContent, DeckPage.Agenda => AgendaContent, _ => UsageContent };
+    private FrameworkElement PageContent(DeckPage page) => page switch { DeckPage.Music => MusicContent, DeckPage.Monitor => MonitorContent, DeckPage.Boost => BoostContent, DeckPage.Clipboard => ShelfContent, DeckPage.Weather => WeatherContent, DeckPage.Devices => DevicesContent, DeckPage.Notices => NoticesContent, DeckPage.Agenda => AgendaContent, _ => UsageContent };
     private void ShowPage(DeckPage page, bool animatePage, bool keepLeaving = false)
     {
         // The music page keeps what it built while another page shows (RenderMusic's key), so switching back does not build it again.
@@ -201,6 +202,7 @@ public partial class MainWindow
 
     private void MusicPage_Click(object sender, RoutedEventArgs e) => SelectPage(DeckPage.Music);
     private void MonitorPage_Click(object sender, RoutedEventArgs e) => SelectPage(DeckPage.Monitor);
+    private void BoostPage_Click(object sender, RoutedEventArgs e) => SelectPage(DeckPage.Boost);
     private void ShelfPage_Click(object sender, RoutedEventArgs e)
     {
         if (IsShelfPage && Settings.ShelfStacked() && _shelfDetail is null && _shelfEdit is null && !_dropping)
@@ -235,7 +237,7 @@ public partial class MainWindow
         {
             _headerCornerTheme = Look.Generation;
             var corner = new CornerRadius(Look.Corner(PanelHeader.ButtonRadius));
-            foreach (var button in new[] { AIUsageButton, MonitorPageButton, MusicPageButton, ShelfPageButton, WeatherPageButton, DevicesPageButton, NoticesPageButton, AgendaPageButton })
+            foreach (var button in new[] { AIUsageButton, MonitorPageButton, BoostPageButton, MusicPageButton, ShelfPageButton, WeatherPageButton, DevicesPageButton, NoticesPageButton, AgendaPageButton })
             {
                 // A local corner for these two buttons only; PanelIconButton keeps its 5 DIP corner elsewhere.
                 button.ApplyTemplate();
@@ -262,14 +264,14 @@ public partial class MainWindow
         if ((bool)GetValue(SuppressToolTipsProperty) != IsMusicPage)
         {
             SetValue(SuppressToolTipsProperty, IsMusicPage);
-            foreach (var control in new FrameworkElement[] { AIUsageButton, MonitorPageButton, MusicPageButton, ShelfPageButton, WeatherPageButton, DevicesPageButton, NoticesPageButton, AgendaPageButton, MediaSourceButton, ClockLabel })
+            foreach (var control in new FrameworkElement[] { AIUsageButton, MonitorPageButton, BoostPageButton, MusicPageButton, ShelfPageButton, WeatherPageButton, DevicesPageButton, NoticesPageButton, AgendaPageButton, MediaSourceButton, ClockLabel })
                 ToolTipService.SetIsEnabled(control, !IsMusicPage);
         }
         PageSwitch.Visibility = _details && IsUsagePage || IsShelfPage && ShelfHidesSwitch ? Visibility.Collapsed : Visibility.Visible;
         OrderPageButtons();
         if (!IsShelfPage) { ShelfToolbar.Visibility = Visibility.Collapsed; ShelfSearchButton.Visibility = Visibility.Collapsed; }
         if (CurrentPage != DeckPage.Notices) { NoticeToolbar.Visibility = Visibility.Collapsed; NoticeSearchButton.Visibility = Visibility.Collapsed; }
-        foreach (var (button, page) in new[] { (AIUsageButton, DeckPage.Usage), (MusicPageButton, DeckPage.Music), (MonitorPageButton, DeckPage.Monitor), (ShelfPageButton, DeckPage.Clipboard), (WeatherPageButton, DeckPage.Weather), (DevicesPageButton, DeckPage.Devices), (NoticesPageButton, DeckPage.Notices), (AgendaPageButton, DeckPage.Agenda) })
+        foreach (var (button, page) in new[] { (AIUsageButton, DeckPage.Usage), (MusicPageButton, DeckPage.Music), (MonitorPageButton, DeckPage.Monitor), (BoostPageButton, DeckPage.Boost), (ShelfPageButton, DeckPage.Clipboard), (WeatherPageButton, DeckPage.Weather), (DevicesPageButton, DeckPage.Devices), (NoticesPageButton, DeckPage.Notices), (AgendaPageButton, DeckPage.Agenda) })
             button.Foreground = UI.Brush(CurrentPage == page ? Look.Primary : Look.Secondary);
         UpdateShelfPageButton();
         UpdateNoticeBadge();
