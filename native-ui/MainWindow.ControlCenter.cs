@@ -30,8 +30,19 @@ public partial class MainWindow
         foreach (var page in DeckPages.Order)
         {
             var el = PageContent(page);
-            if (el.Visibility == Visibility.Visible) el.Visibility = Visibility.Collapsed;
+            el.Visibility = Visibility.Collapsed;
         }
+        NoticeToolbar.Visibility = Visibility.Collapsed;
+        ShelfToolbar.Visibility = Visibility.Collapsed;
+        ModelToolbar.Visibility = Visibility.Collapsed;
+        ApplicationPages.Visibility = Visibility.Collapsed;
+        NoticeSearchButton.Visibility = Visibility.Collapsed;
+        ShelfSearchButton.Visibility = Visibility.Collapsed;
+        SyncButton.Visibility = Visibility.Collapsed;
+        MediaSourceButton.Visibility = Visibility.Collapsed;
+
+        ControlCenterContent.Background = Brushes.Black;
+        Panel.SetZIndex(ControlCenterContent, 50);
         ControlCenterContent.Visibility = Visibility.Visible;
         ControlCenterContent.IsHitTestVisible = true;
         if (ControlCenterButton is not null)
@@ -48,6 +59,7 @@ public partial class MainWindow
         ControlCenterContent.Visibility = Visibility.Collapsed;
         if (ControlCenterButton is not null) ControlCenterButton.Background = Brushes.Transparent;
         ShowPageContent(CurrentPage);
+        RefreshStatus();
     }
 
     private void EnsureControlCenterBuilt()
@@ -55,11 +67,15 @@ public partial class MainWindow
         if (_controlCenterBuilt) return;
         _controlCenterBuilt = true;
 
-        var root = new Grid { Margin = new Thickness(14, 4, 14, 12) };
+        var root = new Grid
+        {
+            Margin = new Thickness(12, 4, 12, 10),
+            Background = Brushes.Black
+        };
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
-        var header = new Grid { Margin = new Thickness(2, 0, 2, 10) };
+        var header = new Grid { Margin = new Thickness(4, 0, 4, 8) };
         header.Children.Add(new TextBlock
         {
             Text = "Control Center",
@@ -74,8 +90,8 @@ public partial class MainWindow
             HorizontalAlignment = HorizontalAlignment.Right,
             Padding = new Thickness(10, 3, 10, 3),
             FontSize = 11.5,
-            Foreground = new SolidColorBrush(Color.FromRgb(180, 180, 192)),
-            Background = new SolidColorBrush(Color.FromArgb(24, 255, 255, 255)),
+            Foreground = new SolidColorBrush(Color.FromRgb(200, 200, 212)),
+            Background = new SolidColorBrush(Color.FromArgb(28, 255, 255, 255)),
             BorderThickness = new Thickness(0),
             Cursor = System.Windows.Input.Cursors.Hand
         };
@@ -90,15 +106,16 @@ public partial class MainWindow
 
         grid.Children.Add(MakeControlTile("Focus 25m", "Pomodoro timer", "#FF9F0A", "\uE916", () => RunPsScript(focusScript, "25m")));
         grid.Children.Add(MakeControlTile("Break 5m", "Quick recharge", "#32D74B", "\uE706", () => RunPsScript(focusScript, "break")));
-        grid.Children.Add(MakeControlTile("Terminal", "Windows Terminal", "#64D2FF", "\uE756", () => LaunchShell("wt.exe")));
+        grid.Children.Add(MakeControlTile("Terminal", "Win Terminal", "#64D2FF", "\uE756", () => LaunchShell("wt.exe")));
         grid.Children.Add(MakeControlTile("Screenshot", "Snipping Tool", "#0A84FF", "\uE91B", () => LaunchShell("ms-screenclip:")));
         grid.Children.Add(MakeControlTile("Night Light", "Display warmth", "#FFD60A", "\uE708", () => LaunchShell("ms-settings:nightlight")));
-        grid.Children.Add(MakeControlTile("Sound Mixer", "App volumes", "#BF5AF2", "\uE767", () => LaunchShell("ms-settings:apps-volume")));
+        grid.Children.Add(MakeControlTile("Sound", "App volumes", "#BF5AF2", "\uE767", () => LaunchShell("ms-settings:apps-volume")));
         grid.Children.Add(MakeControlTile("VPN", "Network tunnels", "#30D158", "\uE701", () => LaunchShell("ms-settings:network-vpn")));
-        grid.Children.Add(MakeControlTile("Bluetooth", "Wireless devices", "#5E9BFF", "\uE702", () => LaunchShell("ms-settings:bluetooth")));
+        grid.Children.Add(MakeControlTile("Bluetooth", "Wireless", "#5E9BFF", "\uE702", () => LaunchShell("ms-settings:bluetooth")));
 
         Grid.SetRow(grid, 1);
         root.Children.Add(grid);
+        ControlCenterContent.Background = Brushes.Black;
         ControlCenterContent.Children.Clear();
         ControlCenterContent.Children.Add(root);
     }
@@ -106,45 +123,56 @@ public partial class MainWindow
     private UIElement MakeControlTile(string title, string subtitle, string hexColor, string glyph, Action onClick)
     {
         var accent = (Color)ColorConverter.ConvertFromString(hexColor);
-        var normalBg = new SolidColorBrush(Color.FromArgb(20, 255, 255, 255));
-        var hoverBg = new SolidColorBrush(Color.FromArgb(36, 255, 255, 255));
+        var normalBg = new SolidColorBrush(Color.FromRgb(22, 22, 26));
+        var hoverBg = new SolidColorBrush(Color.FromRgb(36, 36, 42));
 
         var border = new Border
         {
-            Margin = new Thickness(4),
-            Padding = new Thickness(10, 8, 10, 8),
+            Margin = new Thickness(3.5),
+            Padding = new Thickness(9, 7, 8, 7),
             CornerRadius = new CornerRadius(12),
             Background = normalBg,
-            BorderBrush = new SolidColorBrush(Color.FromArgb(26, 255, 255, 255)),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(28, 255, 255, 255)),
             BorderThickness = new Thickness(1),
             Cursor = System.Windows.Input.Cursors.Hand
         };
 
         var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        var topRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 4) };
-        topRow.Children.Add(new TextBlock
+        var topRow = new Grid { Margin = new Thickness(0, 0, 0, 3) };
+        topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        var icon = new TextBlock
         {
             Text = glyph,
             FontFamily = new FontFamily("Segoe MDL2 Assets"),
-            FontSize = 14,
+            FontSize = 13,
             Foreground = new SolidColorBrush(accent),
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(0, 0, 7, 0)
-        });
-        topRow.Children.Add(new TextBlock
+            Margin = new Thickness(0, 0, 6, 0)
+        };
+        Grid.SetColumn(icon, 0);
+        topRow.Children.Add(icon);
+
+        var titleText = new TextBlock
         {
             Text = title,
-            FontSize = 12,
+            FontSize = 11.5,
             FontWeight = FontWeights.SemiBold,
             Foreground = new SolidColorBrush(Color.FromRgb(245, 245, 247)),
-            VerticalAlignment = VerticalAlignment.Center
-        });
+            VerticalAlignment = VerticalAlignment.Center,
+            TextTrimming = TextTrimming.CharacterEllipsis
+        };
+        Grid.SetColumn(titleText, 1);
+        topRow.Children.Add(titleText);
+
         stack.Children.Add(topRow);
         stack.Children.Add(new TextBlock
         {
             Text = subtitle,
-            FontSize = 10,
-            Foreground = new SolidColorBrush(Color.FromArgb(165, 235, 235, 245))
+            FontSize = 9.5,
+            Foreground = new SolidColorBrush(Color.FromArgb(170, 235, 235, 245)),
+            TextTrimming = TextTrimming.CharacterEllipsis
         });
 
         border.Child = stack;

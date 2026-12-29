@@ -124,6 +124,7 @@ public partial class MainWindow
     }
     private void ShowPageContent(DeckPage selected)
     {
+        if (_controlCenterOpen) return;
         var next = PageContent(selected);
         _handover.SetActive(next);
         foreach (var page in DeckPages.Order)
