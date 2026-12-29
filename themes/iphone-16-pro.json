@@ -1,0 +1,168 @@
+{
+  "formatVersion": 1,
+  "id": "iphone-16-pro",
+  "name": "iPhone 16 Pro",
+  "nameEn": "iPhone 16 Pro",
+  "description": "Exact iPhone 16 Pro OLED Dynamic Island look with iOS 18 dark palette and springy touch feedback.",
+  "descriptionEn": "Exact iPhone 16 Pro OLED Dynamic Island look with iOS 18 dark palette and springy touch feedback.",
+  "author": "Ashkan (Customized)",
+  "license": "Apache-2.0",
+  "base": "dark",
+  "colors": {
+    "surface": "#000000",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "#B8EBEBF5",
+    "textTertiary": "#9CEBEBF5",
+    "accent": "#0A84FF",
+    "onAccent": "#000000",
+    "danger": "#FF5E57",
+    "success": "#32D74B",
+    "caution": "#FFD60A",
+    "working": "#64D2FF",
+    "reminder": "#FF9F0A",
+    "liked": "#FF375F",
+    "clock": "#FFFFFF",
+    "equalizer": "#B8EBEBF5",
+    "hairline": "#1AFFFFFF",
+    "track": "#30FFFFFF",
+    "ringTrack": "#30FFFFFF",
+    "fill": "#14FFFFFF",
+    "fillSelected": "#28FFFFFF",
+    "hover": "#1CFFFFFF",
+    "pressed": "#2AFFFFFF",
+    "outline": "#26FFFFFF",
+    "popup": "#1C1C1E",
+    "popupBorder": "#28FFFFFF",
+    "input": "#141416",
+    "rangeFill": "#400A84FF",
+    "coverPlaceholder": "#14FFFFFF",
+    "coverOutline": "#1CFFFFFF",
+    "scrollThumb": "#636366",
+    "rim": "#00000000",
+    "shadow": "#000000",
+    "indicator": "#8E8E93",
+    "indicatorProgress": "#3A3A3C",
+    "switchFill": "#12FFFFFF",
+    "seekRail": "#32FFFFFF",
+    "rowDivider": "#10FFFFFF",
+    "rowHover": "#0EFFFFFF",
+    "menuDetail": "#99EBEBF5",
+    "tooltip": "#242426",
+    "tooltipBorder": "#36FFFFFF",
+    "bubble": "#2C2C2E",
+    "bubbleBorder": "#22FFFFFF"
+  },
+  "apps": {
+    "antigravity": "#64D2FF",
+    "copilot": "#BF5AF2",
+    "opencode": "#D0B49F",
+    "qoder": "#32D74B",
+    "zcode": "#5E9BFF",
+    "dsh": "#5AC8FA",
+    "claude": "#FF9F0A",
+    "codex": "#30D158",
+    "cursor": "#E5E5EA",
+    "kimi": "#64D2FF",
+    "codeagent": "#30D158",
+    "commandcode": "#BF5AF2",
+    "workbuddy": "#32D74B",
+    "codebuddy": "#5E5CE6",
+    "mimo": "#FF9F0A",
+    "qwenwork": "#30D158",
+    "trae": "#32D74B",
+    "doubao": "#0A84FF",
+    "volcengine": "#5E9BFF",
+    "manual": "#BF5AF2",
+    "other": "#D4D5DF",
+    "warning": "#FFD60A",
+    "critical": "#FF5E57"
+  },
+  "clock": {
+    "style": "rounded",
+    "color": "default",
+    "custom": "#0A84FF",
+    "gradient": [
+      "#64D2FF",
+      "#0A84FF",
+      "#BF5AF2"
+    ],
+    "palette": {
+      "amber": "#FF9F0A",
+      "cyan": "#64D2FF",
+      "pink": "#FF6482",
+      "lime": "#32D74B"
+    },
+    "gradients": [
+      {
+        "name": "iOS Blue",
+        "nameEn": "iOS Blue",
+        "stops": [
+          "#64D2FF",
+          "#0A84FF",
+          "#BF5AF2"
+        ]
+      },
+      {
+        "name": "Sunset",
+        "nameEn": "Sunset",
+        "stops": [
+          "#FF9F0A",
+          "#FF375F",
+          "#BF5AF2"
+        ]
+      },
+      {
+        "name": "Aurora",
+        "nameEn": "Aurora",
+        "stops": [
+          "#32D74B",
+          "#64D2FF",
+          "#5E5CE6"
+        ]
+      },
+      {
+        "name": "Titanium",
+        "nameEn": "Titanium",
+        "stops": [
+          "#F5F5F7",
+          "#AEAEB2",
+          "#8E8E93"
+        ]
+      }
+    ]
+  },
+  "swatches": [
+    "#0A84FF",
+    "#64D2FF",
+    "#32D74B",
+    "#FFD60A",
+    "#FF9F0A",
+    "#FF5E57",
+    "#FF375F",
+    "#BF5AF2",
+    "#5E5CE6",
+    "#E5E5EA",
+    "#8E8E93",
+    "#FFFFFF"
+  ],
+  "motion": {
+    "hover": "reveal",
+    "hoverStrength": 0.14,
+    "press": "jelly",
+    "pressStrength": 0.22,
+    "focus": "ring",
+    "pace": 0.85,
+    "color": "accent"
+  },
+  "effects": {
+    "surfaceGradient": [],
+    "rimGradient": [],
+    "rimWidth": 0,
+    "shadowBlur": 22,
+    "shadowDepth": 6,
+    "shadowOpacity": 0.52,
+    "scanlines": 0,
+    "pixel": 0,
+    "texture": 0
+  }
+}

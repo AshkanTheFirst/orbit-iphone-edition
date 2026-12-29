@@ -1,0 +1,5 @@
+﻿*.log
+*.tmp
+last-snip-*.png
+bridge-status.txt
+settings.json

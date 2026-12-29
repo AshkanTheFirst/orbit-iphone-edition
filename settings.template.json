@@ -1,0 +1,612 @@
+{
+    "StartupMode":  1,
+    "ShowTrayIcon":  true,
+    "Theme":  2,
+    "PanelTheme":  "iphone-16-pro",
+    "Language":  "en-US",
+    "UiFont":  "Segoe UI Variable Display",
+    "SettingsFollowsFont":  false,
+    "Style":  1,
+    "ShapeStyle":  1,
+    "CapsuleWidth":  92,
+    "CapsuleHeight":  32,
+    "CapsuleOffsetX":  0,
+    "CapsuleTop":  8,
+    "CapsuleAutoWidth":  false,
+    "CompactSurfaceTransparency":  0,
+    "ExpandedSurfaceTransparency":  0,
+    "CompactRimTransparency":  0,
+    "ExpandedRimTransparency":  0,
+    "CompactContentTransparency":  0,
+    "ExpandedContentTransparency":  0,
+    "MusicPage":  true,
+    "CapsuleMusic":  true,
+    "MusicCompactCover":  true,
+    "MusicPageCover":  true,
+    "MusicText":  0,
+    "MusicPausedHide":  3,
+    "CapsuleEqualizer":  true,
+    "EqualizerColor":  6,
+    "EqualizerBars":  4,
+    "EqualizerMode":  1,
+    "MusicEqualizerBars":  6,
+    "MusicCompactBackdrop":  2,
+    "MusicBackdrop":  0,
+    "MusicTrackNotice":  true,
+    "LyricsEnabled":  true,
+    "AppleMusicFullControl":  false,
+    "DefaultPage":  6,
+    "LastPage":  1,
+    "PageOrder":  [
+                      1,
+                      5,
+                      0,
+                      6,
+                      2,
+                      3,
+                      4,
+                      7,
+                      8
+                  ],
+    "CapsuleOrder":  [
+                         1,
+                         7,
+                         0,
+                         9,
+                         10,
+                         2,
+                         5,
+                         6,
+                         3,
+                         4
+                     ],
+    "NotchOrder":  [
+                       1,
+                       7,
+                       0,
+                       9,
+                       10,
+                       2,
+                       5,
+                       6,
+                       3,
+                       4
+                   ],
+    "ClickToExpand":  false,
+    "OpenDelay":  350,
+    "CloseDelay":  550,
+    "AnimationDuration":  420,
+    "Animations":  true,
+    "MouseWheel":  0,
+    "RightClickSettings":  true,
+    "AlwaysOnTop":  true,
+    "Maximized":  0,
+    "Borderless":  2,
+    "Exclusive":  2,
+    "Occupied":  0,
+    "CapsuleSummary":  false,
+    "QuotaRingStyle":  0,
+    "UsagePage":  true,
+    "UsageAutoSync":  false,
+    "QuotaAlerts":  true,
+    "NoticesPage":  true,
+    "CapsuleNotices":  false,
+    "NoticeHistory":  true,
+    "NoticeHistoryHours":  72,
+    "NoticeStripIcons":  true,
+    "NoticeStripAgents":  true,
+    "NoticeCodeCopy":  true,
+    "NoticeCodes":  true,
+    "NoticeCommandAccess":  true,
+    "NoticePopupsEnabled":  false,
+    "NoticeStyles":  {
+                         "Text":  {
+                                      "Seconds":  3,
+                                      "Motion":  2,
+                                      "Liquid":  false,
+                                      "Light":  false,
+                                      "Color":  "",
+                                      "Sound":  null
+                                  },
+                         "Flash":  {
+                                       "Seconds":  4,
+                                       "Motion":  1,
+                                       "Liquid":  true,
+                                       "Light":  true,
+                                       "Color":  "app",
+                                       "Sound":  "ding"
+                                   },
+                         "Stay":  {
+                                      "Seconds":  3,
+                                      "Motion":  1,
+                                      "Liquid":  true,
+                                      "Light":  true,
+                                      "Color":  "app",
+                                      "Sound":  "beeps"
+                                  },
+                         "Call":  null
+                     },
+    "NoticeApps":  [
+                       {
+                           "Key":  "windows:TelegramMessengerLLP.TelegramDesktop_t4vj0pshhgkwm!Telegram.TelegramDesktop.Store",
+                           "Name":  "Telegram",
+                           "Enabled":  true,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#29B6F6",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       },
+                       {
+                           "Key":  "windows:Microsoft.WindowsAlarms_8wekyb3d8bbwe!App",
+                           "Name":  "Clock",
+                           "Enabled":  true,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#FF9F0A",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       },
+                       {
+                           "Key":  "windows:Microsoft.Todos_8wekyb3d8bbwe!App",
+                           "Name":  "Microsoft To Do",
+                           "Enabled":  true,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#0A84FF",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       },
+                       {
+                           "Key":  "windows:Microsoft.YourPhone_8wekyb3d8bbwe!App",
+                           "Name":  "Phone Link",
+                           "Enabled":  true,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#32D74B",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       },
+                       {
+                           "Key":  "windows:MSEdge",
+                           "Name":  "Microsoft Edge",
+                           "Enabled":  true,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#0A84FF",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       },
+                       {
+                           "Key":  "windows:308046B0AF4A39CB",
+                           "Name":  "Firefox",
+                           "Enabled":  true,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#FF9500",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       },
+                       {
+                           "Key":  "cli:VPN",
+                           "Name":  "VPN",
+                           "Enabled":  true,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#32D74B",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       },
+                       {
+                           "Key":  "cli:IDM",
+                           "Name":  "IDM",
+                           "Enabled":  true,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#0A84FF",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       },
+                       {
+                           "Key":  "cli:Battery",
+                           "Name":  "Battery",
+                           "Enabled":  true,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#32D74B",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       },
+                       {
+                           "Key":  "cli:Snipping Tool",
+                           "Name":  "Snipping Tool",
+                           "Enabled":  true,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#64D2FF",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       },
+                       {
+                           "Key":  "windows:Microsoft.ScreenSketch_8wekyb3d8bbwe!App",
+                           "Name":  "Snipping Tool (System)",
+                           "Enabled":  false,
+                           "Level":  0,
+                           "Styles":  null,
+                           "SavedStyles":  null,
+                           "AccentColor":  "#64D2FF",
+                           "ReadContent":  false,
+                           "Calls":  true
+                       }
+                   ],
+    "NoticeAppsListed":  true,
+    "ClipboardPage":  true,
+    "ClipboardRecord":  true,
+    "ClipboardKeepHistory":  true,
+    "ClipboardKeepFor":  2,
+    "ClipboardCopyNotice":  true,
+    "ShelfShown":  0,
+    "ShelfArrangement":  0,
+    "ShelfFileShare":  50,
+    "ShelfFileView":  2,
+    "TransferDragOut":  0,
+    "TransferRemoveAfterCopyDrop":  false,
+    "MonitorPage":  true,
+    "CapsuleMonitor":  false,
+    "MonitorProcesses":  true,
+    "MonitorStorage":  true,
+    "MonitorPower":  true,
+    "MonitorTemperatures":  true,
+    "DevicesPage":  true,
+    "CapsuleDevices":  false,
+    "DeviceFigures":  true,
+    "DeviceConnectNotice":  true,
+    "DeviceBatteryNotice":  true,
+    "AgendaPage":  true,
+    "CapsuleAgenda":  true,
+    "SolarCalendar":  true,
+    "SolarWeekStart":  2,
+    "AgendaFromNotices":  true,
+    "SolarExtras":  {
+                        "Enabled":  true,
+                        "Headset":  true,
+                        "Usb":  true,
+                        "Charger":  true,
+                        "Volume":  true,
+                        "Brightness":  true,
+                        "Caps":  true,
+                        "Layout":  true,
+                        "Copy":  true,
+                        "Mute":  true,
+                        "Camera":  true,
+                        "Microphone":  true,
+                        "ClockTimer":  true,
+                        "Stopwatch":  true,
+                        "SleepTimer":  true,
+                        "Outputs":  true,
+                        "Holidays":  true,
+                        "DualDate":  true,
+                        "Friday":  true,
+                        "Events":  true,
+                        "Nowruz":  true,
+                        "NextHoliday":  true,
+                        "Duration":  1800,
+                        "Motion":  true
+                    },
+    "WeatherPage":  true,
+    "CapsuleWeather":  false,
+    "Weather":  {
+                    "Source":  "auto",
+                    "UseLocation":  true,
+                    "LocationChosen":  true,
+                    "Temperature":  0,
+                    "Wind":  1,
+                    "Pane":  0,
+                    "Style":  1,
+                    "DotBackdrop":  0,
+                    "Warnings":  true,
+                    "RainAlerts":  true,
+                    "CompactCity":  false,
+                    "CompactCondition":  true,
+                    "CompactFeelsLike":  false,
+                    "HeFengHost":  ""
+                },
+    "WeatherCities":  [
+                          {
+                              "Name":  "Shahrekord Airport · Chaharmahal and Bakhtiari Province · Iran",
+                              "Latitude":  32.29458,
+                              "Longitude":  50.8377,
+                              "LocationId":  "",
+                              "TimeZoneId":  "Asia/Tehran",
+                              "CountryCode":  "IR"
+                          }
+                      ],
+    "WeatherSelected":  0,
+    "ExpandHotkey":  "Ctrl+Alt+Space",
+    "Page6Hotkey":  "Ctrl+Alt+V",
+    "NoticeHotkey":  "Ctrl+Alt+N",
+    "HoldClickThroughHotkey":  "Alt+Q",
+    "ClickThroughHotkey":  "Ctrl+Alt+T",
+    "HideHotkey":  "Ctrl+Alt+H",
+    "Apps":  [
+                 {
+                     "InstanceId":  "11111111-1111-4111-8111-000000000001",
+                     "QuotaSource":  "antigravity",
+                     "UsageSource":  2,
+                     "Site":  "",
+                     "Script":  "",
+                     "SecretRevision":  "00000000-0000-0000-0000-000000000000",
+                     "LoginRevision":  "00000000-0000-0000-0000-000000000000",
+                     "CopilotAccountId":  "",
+                     "QuotaOnline":  true,
+                     "AntigravityCli":  true,
+                     "AllowHttp":  false,
+                     "BalanceTarget":  100,
+                     "DisplayName":  "Antigravity",
+                     "Enabled":  true,
+                     "ThemeColor":  "#64D2FF",
+                     "WarningColor":  "",
+                     "CriticalColor":  "",
+                     "OffPeak":  [
+
+                                 ],
+                     "OffPeakColor":  "",
+                     "OffPeakWarningColor":  "",
+                     "OffPeakCriticalColor":  "",
+                     "SingleRingQuota":  "",
+                     "RingQuotas":  [
+
+                                    ],
+                     "CompactQuotas":  [
+
+                                       ],
+                     "QuotaGroupOrder":  [
+
+                                         ],
+                     "QuotaTargets":  {
+
+                                      }
+                 },
+                 {
+                     "InstanceId":  "11111111-1111-4111-8111-000000000007",
+                     "QuotaSource":  "custom",
+                     "UsageSource":  0,
+                     "Site":  "https://www.codebuff.com",
+                     "Script":  "async function fetchUsage(ctx) {\n  const site = (ctx.site || \"https://www.codebuff.com\").replace(/\\/+$/, \"\");\n  const key = (ctx.secrets \u0026\u0026 ctx.secrets.key ? ctx.secrets.key : \"\").trim();\n  if (!key) {\n    throw new Error(\"Paste your Freebuff token in Settings → Quotas and usage → Freebuff.\");\n  }\n  const res = await ctx.http.get(site + \"/api/v1/freebuff/usage-summary\", {\n    headers: {\n      Authorization: \"Bearer \" + key,\n      Accept: \"application/json\"\n    }\n  });\n  if (res.status === 401 || res.status === 403) {\n    throw new Error(\"Freebuff sign-in expired or unauthorized (HTTP \" + res.status + \").\");\n  }\n  if (res.status !== 200) {\n    throw new Error(\"HTTP \" + res.status);\n  }\n  const data = res.json();\n  if (!data || !data.streak) {\n    throw new Error(\"Unrecognized response from Freebuff usage-summary.\");\n  }\n  function fmtTokens(n) {\n    if (n \u003e= 1e6) return (n / 1e6).toFixed(2) + \"M\";\n    if (n \u003e= 1e3) return (n / 1e3).toFixed(1) + \"K\";\n    return String(n);\n  }\n  const items = [];\n  if (data.recent) {\n    const days = data.recent.days || 0;\n    const msgs = data.recent.messages || 0;\n    const tokens = data.recent.totalTokens || 0;\n    items.push({\n      title: days \u003e 0 ? (\"Last \" + days + \"d tokens\") : \"Recent tokens\",\n      value: fmtTokens(tokens),\n      suffix: \"tokens\",\n      note: msgs + \" msgs\"\n    });\n  }\n  const cur = data.streak.current || 0;\n  const best = data.streak.longest || 0;\n  const active = data.allTimeActiveDays || 0;\n  items.push({\n    title: \"Streak\",\n    value: cur + \"d\",\n    suffix: \"best \" + best + \"d\",\n    note: active + \" active days\"\n  });\n  return { plan: \"Free\", items };\n}",
+                     "SecretRevision":  "00000000-0000-0000-0000-000000000000",
+                     "LoginRevision":  "00000000-0000-0000-0000-000000000000",
+                     "CopilotAccountId":  "",
+                     "QuotaOnline":  true,
+                     "AntigravityCli":  false,
+                     "AllowHttp":  false,
+                     "BalanceTarget":  100,
+                     "DisplayName":  "Freebuff",
+                     "Enabled":  true,
+                     "ThemeColor":  "#7EE787",
+                     "WarningColor":  "",
+                     "CriticalColor":  "",
+                     "OffPeak":  [
+
+                                 ],
+                     "OffPeakColor":  "",
+                     "OffPeakWarningColor":  "",
+                     "OffPeakCriticalColor":  "",
+                     "SingleRingQuota":  "",
+                     "RingQuotas":  [
+
+                                    ],
+                     "CompactQuotas":  [
+
+                                       ],
+                     "QuotaGroupOrder":  [
+
+                                         ],
+                     "QuotaTargets":  {
+
+                                      }
+                 },
+                 {
+                     "InstanceId":  "11111111-1111-4111-8111-000000000002",
+                     "QuotaSource":  "copilot",
+                     "UsageSource":  46,
+                     "Site":  "",
+                     "Script":  "",
+                     "SecretRevision":  "00000000-0000-0000-0000-000000000000",
+                     "LoginRevision":  "00000000-0000-0000-0000-000000000000",
+                     "CopilotAccountId":  "",
+                     "QuotaOnline":  true,
+                     "AntigravityCli":  false,
+                     "AllowHttp":  false,
+                     "BalanceTarget":  100,
+                     "DisplayName":  "GitHub Copilot",
+                     "Enabled":  true,
+                     "ThemeColor":  "#BF5AF2",
+                     "WarningColor":  "",
+                     "CriticalColor":  "",
+                     "OffPeak":  [
+
+                                 ],
+                     "OffPeakColor":  "",
+                     "OffPeakWarningColor":  "",
+                     "OffPeakCriticalColor":  "",
+                     "SingleRingQuota":  "",
+                     "RingQuotas":  [
+
+                                    ],
+                     "CompactQuotas":  [
+
+                                       ],
+                     "QuotaGroupOrder":  [
+
+                                         ],
+                     "QuotaTargets":  {
+
+                                      }
+                 },
+                 {
+                     "InstanceId":  "11111111-1111-4111-8111-000000000003",
+                     "QuotaSource":  "opencode",
+                     "UsageSource":  17,
+                     "Site":  "",
+                     "Script":  "",
+                     "SecretRevision":  "00000000-0000-0000-0000-000000000000",
+                     "LoginRevision":  "00000000-0000-0000-0000-000000000000",
+                     "CopilotAccountId":  "",
+                     "QuotaOnline":  true,
+                     "AntigravityCli":  false,
+                     "AllowHttp":  false,
+                     "BalanceTarget":  100,
+                     "DisplayName":  "OpenCode",
+                     "Enabled":  true,
+                     "ThemeColor":  "#D0B49F",
+                     "WarningColor":  "",
+                     "CriticalColor":  "",
+                     "OffPeak":  [
+
+                                 ],
+                     "OffPeakColor":  "",
+                     "OffPeakWarningColor":  "",
+                     "OffPeakCriticalColor":  "",
+                     "SingleRingQuota":  "",
+                     "RingQuotas":  [
+
+                                    ],
+                     "CompactQuotas":  [
+
+                                       ],
+                     "QuotaGroupOrder":  [
+
+                                         ],
+                     "QuotaTargets":  {
+
+                                      }
+                 },
+                 {
+                     "InstanceId":  "11111111-1111-4111-8111-000000000005",
+                     "QuotaSource":  "zcode",
+                     "UsageSource":  10,
+                     "Site":  "",
+                     "Script":  "",
+                     "SecretRevision":  "00000000-0000-0000-0000-000000000000",
+                     "LoginRevision":  "00000000-0000-0000-0000-000000000000",
+                     "CopilotAccountId":  "",
+                     "QuotaOnline":  true,
+                     "AntigravityCli":  false,
+                     "AllowHttp":  false,
+                     "BalanceTarget":  100,
+                     "DisplayName":  "ZCode",
+                     "Enabled":  true,
+                     "ThemeColor":  "#5E9BFF",
+                     "WarningColor":  "",
+                     "CriticalColor":  "",
+                     "OffPeak":  [
+
+                                 ],
+                     "OffPeakColor":  "",
+                     "OffPeakWarningColor":  "",
+                     "OffPeakCriticalColor":  "",
+                     "SingleRingQuota":  "",
+                     "RingQuotas":  [
+
+                                    ],
+                     "CompactQuotas":  [
+
+                                       ],
+                     "QuotaGroupOrder":  [
+
+                                         ],
+                     "QuotaTargets":  {
+
+                                      }
+                 },
+                 {
+                     "InstanceId":  "11111111-1111-4111-8111-000000000006",
+                     "QuotaSource":  "dsh",
+                     "UsageSource":  12,
+                     "Site":  "",
+                     "Script":  "",
+                     "SecretRevision":  "00000000-0000-0000-0000-000000000000",
+                     "LoginRevision":  "00000000-0000-0000-0000-000000000000",
+                     "CopilotAccountId":  "",
+                     "QuotaOnline":  true,
+                     "AntigravityCli":  false,
+                     "AllowHttp":  false,
+                     "BalanceTarget":  100,
+                     "DisplayName":  "DeepSeek Harness",
+                     "Enabled":  true,
+                     "ThemeColor":  "#5AC8FA",
+                     "WarningColor":  "",
+                     "CriticalColor":  "",
+                     "OffPeak":  [
+
+                                 ],
+                     "OffPeakColor":  "",
+                     "OffPeakWarningColor":  "",
+                     "OffPeakCriticalColor":  "",
+                     "SingleRingQuota":  "",
+                     "RingQuotas":  [
+
+                                    ],
+                     "CompactQuotas":  [
+
+                                       ],
+                     "QuotaGroupOrder":  [
+
+                                         ],
+                     "QuotaTargets":  {
+
+                                      }
+                 },
+                 {
+                     "InstanceId":  "11111111-1111-4111-8111-000000000004",
+                     "QuotaSource":  "qoder",
+                     "UsageSource":  31,
+                     "Site":  "",
+                     "Script":  "",
+                     "SecretRevision":  "00000000-0000-0000-0000-000000000000",
+                     "LoginRevision":  "00000000-0000-0000-0000-000000000000",
+                     "CopilotAccountId":  "",
+                     "QuotaOnline":  true,
+                     "AntigravityCli":  false,
+                     "AllowHttp":  false,
+                     "BalanceTarget":  100,
+                     "DisplayName":  "Qoder",
+                     "Enabled":  false,
+                     "ThemeColor":  "#32D74B",
+                     "WarningColor":  "",
+                     "CriticalColor":  "",
+                     "OffPeak":  [
+
+                                 ],
+                     "OffPeakColor":  "",
+                     "OffPeakWarningColor":  "",
+                     "OffPeakCriticalColor":  "",
+                     "SingleRingQuota":  "",
+                     "RingQuotas":  [
+
+                                    ],
+                     "CompactQuotas":  [
+
+                                       ],
+                     "QuotaGroupOrder":  [
+
+                                         ],
+                     "QuotaTargets":  {
+
+                                      }
+                 }
+             ],
+    "AgentDesktopOn":  [
+                           "cline"
+                       ]
+}
